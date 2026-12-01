@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Facturación{% endblock %}
+
+{% block contenido %}
+<h1>Facturación</h1>
+
+<section class="tarjeta">
+    <h2>Reservas pendientes de facturar</h2>
+    {% if reservas %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+            {% for reserva in reservas %}
+                <tr>
+                    <td>{{ reserva.huesped }}</td>
+                    <td>{{ reserva.habitacion }}</td>
+                    <td>{{ reserva.fecha_entrada }}</td>
+                    <td>{{ reserva.fecha_salida }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('generar_factura', reserva_id=reserva.id) }}">
+                            <button type="submit" class="boton pequeno">Generar factura</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="vacio">No hay reservas pendientes de facturación.</p>
+    {% endif %}
+</section>
+
+<section class="tarjeta">
+    <h2>Facturas generadas</h2>
+    {% if facturas %}
+    <div class="facturas">
+        {% for factura in facturas %}
+        <article class="factura">
+            <h3>Factura #{{ factura.id }}</h3>
+            <p><strong>Huésped:</strong> {{ factura.huesped }}</p>
+            <p><strong>Habitación:</strong> {{ factura.habitacion }}</p>
+            <p><strong>Fecha de emisión:</strong> {{ factura.fecha_emision }}</p>
+            <p><strong>Noches:</strong> {{ factura.noches }}</p>
+            <p class="total">Total: ${{ "{:,.0f}".format(factura.total) }}</p>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="vacio">Aún no hay facturas generadas.</p>
+    {% endif %}
+</section>
+{% endblock %}

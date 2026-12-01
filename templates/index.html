@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+    <h1>Bienvenido a HotelGest</h1>
+    <p>Administra las habitaciones, huéspedes, reservas y facturas de tu hotel desde un solo lugar.</p>
+</section>
+
+<section class="resumen">
+    <div class="dato">
+        <span class="numero">{{ resumen.habitaciones }}</span>
+        <span class="etiqueta">Habitaciones</span>
+    </div>
+    <div class="dato">
+        <span class="numero">{{ resumen.disponibles }}</span>
+        <span class="etiqueta">Disponibles ahora</span>
+    </div>
+    <div class="dato">
+        <span class="numero">{{ resumen.huespedes }}</span>
+        <span class="etiqueta">Huéspedes</span>
+    </div>
+    <div class="dato">
+        <span class="numero">{{ resumen.reservas }}</span>
+        <span class="etiqueta">Reservas vigentes</span>
+    </div>
+</section>
+
+<section class="accesos">
+    <a class="acceso" href="{{ url_for('habitaciones') }}">
+        <h3>🛏️ Habitaciones</h3>
+        <p>Registra y consulta las habitaciones y sus precios.</p>
+    </a>
+    <a class="acceso" href="{{ url_for('huespedes') }}">
+        <h3>👤 Huéspedes</h3>
+        <p>Gestiona los datos de tus huéspedes.</p>
+    </a>
+    <a class="acceso" href="{{ url_for('reservas') }}">
+        <h3>📅 Reservas</h3>
+        <p>Crea reservas y realiza check-in y check-out.</p>
+    </a>
+    <a class="acceso" href="{{ url_for('facturacion') }}">
+        <h3>🧾 Facturación</h3>
+        <p>Genera facturas de las estadías finalizadas.</p>
+    </a>
+</section>
+{% endblock %}

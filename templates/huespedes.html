@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Huéspedes{% endblock %}
+
+{% block contenido %}
+<h1>Gestión de huéspedes</h1>
+
+<section class="tarjeta">
+    <h2>Registrar huésped</h2>
+    <form method="POST" class="formulario">
+        <label>Nombre completo
+            <input name="nombre" placeholder="Nombre completo" required>
+        </label>
+        <label>Documento
+            <input name="documento" placeholder="Número de documento" required>
+        </label>
+        <label>Correo
+            <input name="correo" type="email" placeholder="correo@ejemplo.com">
+        </label>
+        <label>Teléfono
+            <input name="telefono" placeholder="Teléfono">
+        </label>
+        <button type="submit" class="boton">Guardar huésped</button>
+    </form>
+</section>
+
+<section class="tarjeta">
+    <h2>Huéspedes registrados</h2>
+    {% if huespedes %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr><th>Nombre</th><th>Documento</th><th>Correo</th><th>Teléfono</th></tr>
+            </thead>
+            <tbody>
+            {% for huesped in huespedes %}
+                <tr>
+                    <td>{{ huesped.nombre }}</td>
+                    <td>{{ huesped.documento }}</td>
+                    <td>{{ huesped.correo or "—" }}</td>
+                    <td>{{ huesped.telefono or "—" }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="vacio">No hay huéspedes registrados.</p>
+    {% endif %}
+</section>
+{% endblock %}
