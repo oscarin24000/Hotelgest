@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Habitaciones{% endblock %}
+
+{% block contenido %}
+<h1>Gestión de habitaciones</h1>
+
+<section class="tarjeta">
+    <h2>Registrar habitación</h2>
+    <form method="POST" class="formulario">
+        <label>Número
+            <input name="numero" placeholder="Ej: 101" required>
+        </label>
+        <label>Tipo
+            <input name="tipo" placeholder="Ej: Sencilla, Doble, Suite" required>
+        </label>
+        <label>Precio por noche
+            <input name="precio" type="number" step="0.01" min="0.01"
+                   placeholder="Ej: 120000" required>
+        </label>
+        <button type="submit" class="boton">Guardar habitación</button>
+    </form>
+</section>
+
+<section class="tarjeta">
+    <h2>Habitaciones registradas</h2>
+    {% if habitaciones %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr><th>Número</th><th>Tipo</th><th>Precio por noche</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+            {% for habitacion in habitaciones %}
+                <tr>
+                    <td>{{ habitacion.numero }}</td>
+                    <td>{{ habitacion.tipo }}</td>
+                    <td>${{ "{:,.0f}".format(habitacion.precio) }}</td>
+                    <td><span class="estado {{ habitacion.estado|lower|replace(' ', '-') }}">{{ habitacion.estado }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="vacio">No hay habitaciones registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}
