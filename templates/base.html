@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}HotelGest{% endblock %} | HotelGest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="barra-contenido">
+            <a class="logo" href="{{ url_for('inicio') }}">🏨 HotelGest</a>
+
+            <nav>
+                <a href="{{ url_for('inicio') }}"
+                   class="{{ 'activo' if request.endpoint == 'inicio' }}">Inicio</a>
+                <a href="{{ url_for('habitaciones') }}"
+                   class="{{ 'activo' if request.endpoint == 'habitaciones' }}">Habitaciones</a>
+                <a href="{{ url_for('huespedes') }}"
+                   class="{{ 'activo' if request.endpoint == 'huespedes' }}">Huéspedes</a>
+                <a href="{{ url_for('reservas') }}"
+                   class="{{ 'activo' if request.endpoint == 'reservas' }}">Reservas</a>
+                <a href="{{ url_for('facturacion') }}"
+                   class="{{ 'activo' if request.endpoint == 'facturacion' }}">Facturación</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        HotelGest · Sistema de gestión y reservas hoteleras
+    </footer>
+
+</body>
+</html>

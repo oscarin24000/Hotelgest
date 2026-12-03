@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block titulo %}Reservas{% endblock %}
+
+{% block contenido %}
+<h1>Gestión de reservas</h1>
+
+<section class="tarjeta">
+    <h2>Registrar reserva</h2>
+    <form method="POST" class="formulario">
+        <label>Huésped
+            <select name="huesped_id" required>
+                {% for huesped in huespedes %}
+                    <option value="{{ huesped.id }}">{{ huesped.nombre }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Habitación
+            <select name="habitacion_id" required>
+                {% for habitacion in habitaciones %}
+                    <option value="{{ habitacion.id }}">{{ habitacion.numero }} - {{ habitacion.tipo }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Fecha de entrada
+            <input type="date" name="fecha_entrada" required>
+        </label>
+        <label>Fecha de salida
+            <input type="date" name="fecha_salida" required>
+        </label>
+        <button type="submit" class="boton">Guardar reserva</button>
+    </form>
+</section>
+
+<section class="tarjeta">
+    <h2>Reservas registradas</h2>
+    {% if reservas %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Huésped</th><th>Habitación</th><th>Entrada</th>
+                    <th>Salida</th><th>Estado</th><th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for reserva in reservas %}
+                <tr>
+                    <td>{{ reserva.huesped }}</td>
+                    <td>{{ reserva.habitacion }}</td>
+                    <td>{{ reserva.fecha_entrada }}</td>
+                    <td>{{ reserva.fecha_salida }}</td>
+                    <td><span class="estado {{ reserva.estado|lower|replace(' ', '-') }}">{{ reserva.estado }}</span></td>
+                    <td>
+                    {% if reserva.estado == 'Activa' %}
+                        <form method="POST" action="{{ url_for('checkin', reserva_id=reserva.id) }}">
+                            <button type="submit" class="boton pequeno">Check-in</button>
+                        </form>
+                    {% elif reserva.estado == 'En curso' %}
+                        <form method="POST" action="{{ url_for('checkout', reserva_id=reserva.id) }}">
+                            <button type="submit" class="boton pequeno">Check-out</button>
+                        </form>
+                    {% else %}
+                        —
+                    {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="vacio">No hay reservas registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}
