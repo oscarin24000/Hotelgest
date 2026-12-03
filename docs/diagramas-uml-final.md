@@ -169,7 +169,7 @@ sequenceDiagram
     U->>W: Pulsa Generar factura
     W->>A: POST /facturacion/generar/{id}
     A->>D: Lee precio de la habitación
-    A->>A: noches = salida - entrada; total = noches × precio
+    A->>A: Calcula noches (salida - entrada) y total (noches × precio)
     A->>D: INSERT factura
     A-->>W: Redirige a /facturacion
 ```
